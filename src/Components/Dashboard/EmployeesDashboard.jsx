@@ -3,14 +3,14 @@ import Header from '../../others/Header'
 import TaskListNumber from '../../others/TaskListNumber'
 import TaskList from '../../TaskList/TaskList'
 
-const EmployeesDashboard = ({data}) => {
+const EmployeesDashboard = (props) => {
 
   return (
     <>
     <div className="main h-screen bg-[#1C1C1C]  ">
-    <Header data={data}/>
-    <TaskListNumber data={data}/>
-    <TaskList data={data}/>
+    <Header changeUser={props.changeUser} data={props.data}/>
+    <TaskListNumber data={props.data}/>
+    <TaskList data={props.data}/>
    </div>
       
     </>

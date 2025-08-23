@@ -18,7 +18,7 @@ const AuthProvider = ({ children }) => {
   return (
     <>
       <div>
-        <AuthContext.Provider value={UserData}>
+        <AuthContext.Provider value={[UserData, setUserData]}>
             {children}
         </AuthContext.Provider>
       </div>

@@ -2,7 +2,6 @@ import React from 'react'
 
 const AcceptTask = ({data}) => {
 
-  console.log(data)
   return (
     <>
         <div className="card w-[24%] h-[100%]  bg-[#2A2A2A] border-1 border-emerald-600 rounded-lg flex-shrink-0 p-3">

@@ -7,10 +7,12 @@ import { AuthContext } from './context/AuthProvider'
 
 const App = () => {
 
+ 
+
 const [user, setuser] = useState(null);
 const [loggedInUserData, setloggedInUserData] = useState(null);
 
-const AuthData = useContext(AuthContext)
+const [UserData, setUserData] = useContext(AuthContext)
 
 useEffect(() => {
  const loggedInUser =  localStorage.getItem("loggedInUser");
@@ -28,8 +30,8 @@ const handleLogin = (email, password) =>{
     setuser("admin")
     localStorage.setItem("loggedInUser", JSON.stringify({role: "admin"}))
   }
-  else if(AuthData){
-    const employee = AuthData.employees.find((e)=> email == e.email && password == e.password);
+  else if(UserData){
+    const employee = UserData.employees.find((e)=> email == e.email && password == e.password);
     if(employee){
      setuser("employee")
      setloggedInUserData(employee)
@@ -45,7 +47,7 @@ const handleLogin = (email, password) =>{
   return (
     <>
    {!user ?  <Login handleLogin={handleLogin} /> : ""}
-   {user == "admin" ? <AdminDashboard/> : user == "employee"? <EmployeesDashboard data={loggedInUserData}/> : null }
+   {user == "admin" ? <AdminDashboard changeUser={setuser}/> : user == "employee"? <EmployeesDashboard changeUser={setuser} data={loggedInUserData}/> : null }
     </>
   )
 }
